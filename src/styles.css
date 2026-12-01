@@ -137,3 +137,13 @@ footer p{margin:0 0 10px}.footerLinks{display:flex;justify-content:center;gap:14
 
 /* Global switch between Lesson Plans and Permutation */
 .serviceView{display:none}.serviceView.active{display:block}.globalServiceSwitcher{position:sticky;top:8px;z-index:80;display:flex;justify-content:center;gap:8px;width:max-content;max-width:calc(100% - 20px);margin:10px auto 14px;padding:7px;border:1px solid #c8dce9;border-radius:15px;background:rgba(255,255,255,.96);box-shadow:0 8px 25px rgba(9,56,87,.16);backdrop-filter:blur(9px)}.globalServiceSwitcher button{border:1px solid transparent;border-radius:10px;background:#eef5f9;color:#173e5c;min-height:44px;padding:9px 14px;font-weight:900;cursor:pointer}.globalServiceSwitcher button.active{background:#0877ce;color:#fff;box-shadow:0 5px 12px rgba(8,119,206,.25)}.globalServiceSwitcher .goBackButton{background:#fff;border-color:#b7cbd8}.globalServiceSwitcher button:hover{transform:translateY(-1px)}header nav button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:6px 8px;border-radius:8px}.serviceNavActive{background:#e3f2fc!important;color:#086ead!important;font-weight:900!important}@media(max-width:650px){.globalServiceSwitcher{position:fixed;left:8px;right:8px;bottom:8px;top:auto;width:auto;max-width:none;margin:0;z-index:100;display:grid;grid-template-columns:1fr 1fr}.globalServiceSwitcher .goBackButton{grid-column:1/-1;min-height:38px;padding:6px}.globalServiceSwitcher button{font-size:12px;padding:8px 5px}.serviceView.active{padding-bottom:145px}header nav button{display:none}}
+
+
+/* PWA install button */
+.pwaInstallButton{border:0;border-radius:10px;padding:10px 14px;background:#0aa6a6;color:#fff;font-weight:900;box-shadow:0 6px 16px rgba(10,166,166,.22);white-space:nowrap}
+.pwaInstallButton:hover{background:#078e8e;transform:translateY(-1px)}
+@media(max-width:700px){.pwaInstallButton{position:fixed;right:12px;bottom:12px;z-index:120;padding:11px 14px;box-shadow:0 9px 24px rgba(4,44,72,.25)}}
+@media(display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+
+/* Keep Kinyarwanda labels and Rwanda place names unchanged */
+.notranslate,[translate="no"]{unicode-bidi:isolate}
