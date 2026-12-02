@@ -9,33 +9,18 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
 
-      includeAssets: [
-        'favicon.ico',
-        'pwa-192x192.png',
-        'pwa-512x512.png'
-      ],
-
       manifest: {
         name: 'Mwarimu Connect',
         short_name: 'Mwarimu',
         description:
-          'Urubuga ruhuza abarimu bashaka permutation, akazi n’andi mahirwe.',
+          'Urubuga ruhuza abarimu bashaka permutation, akazi n’amahirwe.',
 
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        orientation: 'portrait-primary',
 
         background_color: '#ffffff',
-        theme_color: '#2563eb',
-
-        lang: 'rw',
-
-        categories: [
-          'education',
-          'social',
-          'productivity'
-        ],
+        theme_color: '#073854',
 
         icons: [
           {
@@ -55,30 +40,6 @@ export default defineConfig({
             purpose: 'any maskable'
           }
         ]
-      },
-
-      workbox: {
-        cleanupOutdatedCaches: true,
-        navigateFallback: '/index.html',
-
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/.*\.supabase\.co\/.*/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'supabase-data',
-              networkTimeoutSeconds: 10,
-              expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 60 * 60 * 24
-              }
-            }
-          }
-        ]
-      },
-
-      devOptions: {
-        enabled: true
       }
     })
   ]
