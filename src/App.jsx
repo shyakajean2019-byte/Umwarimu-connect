@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import InstallButton from './InstallButton.jsx';
 import { supabase } from "./supabase";
 
 const roleLabels = { teacher:"Umwarimu ushaka permutation", job_seeker:"Umwarimu ushaka akazi", school:"Ikigo cy'amashuri", admin:"Administrator" };
