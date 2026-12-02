@@ -3,22 +3,13 @@ import { useEffect, useState } from 'react';
 export default function InstallButton() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [installed, setInstalled] = useState(false);
-  const [isIOS, setIsIOS] = useState(false);
-  const [showIOSHelp, setShowIOSHelp] = useState(false);
 
   useEffect(() => {
-    const iosDevice =
-      /iphone|ipad|ipod/i.test(window.navigator.userAgent);
-
-    setIsIOS(iosDevice);
-
-    const standalone =
+    const isInstalled =
       window.matchMedia('(display-mode: standalone)').matches ||
       window.navigator.standalone === true;
 
-    if (standalone) {
-      setInstalled(true);
-    }
+    setInstalled(isInstalled);
 
     const handleInstallPrompt = (event) => {
       event.preventDefault();
@@ -56,60 +47,37 @@ export default function InstallButton() {
   async function installApp() {
     if (installPrompt) {
       await installPrompt.prompt();
-
-      const choice = await installPrompt.userChoice;
-
-      if (choice.outcome === 'accepted') {
-        setInstalled(true);
-      }
-
+      await installPrompt.userChoice;
       setInstallPrompt(null);
       return;
     }
 
+    const isIOS =
+      /iphone|ipad|ipod/i.test(navigator.userAgent);
+
     if (isIOS) {
-      setShowIOSHelp(true);
+      alert(
+        'Kanda Share muri Safari, hanyuma uhitemo Add to Home Screen.'
+      );
+      return;
     }
+
+    alert(
+      'Kanda utudomo 3 twa browser, uhitemo Install app cyangwa Add to Home screen.'
+    );
   }
 
   if (installed) {
     return null;
   }
 
-  if (!installPrompt && !isIOS) {
-    return null;
-  }
-
   return (
-    <>
-      <button
-        type="button"
-        className="primary"
-        onClick={installApp}
-      >
-        Shyiramo App
-      </button>
-
-      {showIOSHelp && (
-        <div className="install-help">
-          <div>
-            <button
-              type="button"
-              className="x"
-              onClick={() => setShowIOSHelp(false)}
-            >
-              ✕
-            </button>
-
-            <h2>Shyiramo Mwarimu Connect</h2>
-
-            <p>
-              Muri Safari, kanda Share, hanyuma uhitemo
-              <strong> Add to Home Screen</strong>.
-            </p>
-          </div>
-        </div>
-      )}
-    </>
+    <button
+      type="button"
+      className="primary"
+      onClick={installApp}
+    >
+      Shyiramo App
+    </button>
   );
 }
